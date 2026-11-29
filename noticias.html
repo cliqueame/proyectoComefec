@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noticias - Estudiante</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-[#262626] min-h-screen font-sans">
+
+<!-- BARRA DE NAVEGACIÓN -->
+<nav class="bg-[#471212] text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex items-center space-x-8">
+                <h1 class="text-xl font-bold tracking-wider">Liceo Pablo Neruda</h1>
+                <div class="hidden md:flex space-x-6 text-sm font-semibold">
+                    <a href="estudiante.html" class="text-gray-300 hover:text-white transition">Inicio</a>
+                    <a href="insignias.html" class="text-gray-300 hover:text-white transition">Mis Insignias</a>
+                    <a href="misiones.html" class="text-gray-300 hover:text-white transition">Misiones</a>
+                    <a href="noticias.html" class="text-white border-b-2 border-white pb-1">Noticias</a>
+                    <a href="foro.html" class="text-gray-300 hover:text-white transition">Foro</a>
+                </div>
+            </div>
+            <div class="relative">
+                <button id="profileBtn" class="flex items-center space-x-2 text-sm font-semibold focus:outline-none">
+                    <span>estudiante@liceo.cl</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div id="profileMenu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-xl py-2 text-gray-700 z-50">
+                    <div class="px-4 py-2 border-b"><p class="text-sm font-bold">Ana Pérez</p><p class="text-xs text-gray-500">estudiante@liceo.cl</p></div>
+                    <div class="border-t mt-1"><a href="index.html" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50 font-semibold">Cerrar Sesión</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- CONTENIDO PRINCIPAL -->
+<div class="max-w-4xl mx-auto p-6 mt-6">
+    <h2 class="text-2xl font-bold text-white mb-6 border-b border-gray-700 pb-2">Tablón de Noticias</h2>
+
+    <div class="space-y-4">
+        <!-- Noticia 1 -->
+        <div class="bg-white p-5 rounded-lg shadow-lg border-l-4 border-[#471212]">
+            <span class="text-xs font-bold text-[#471212] uppercase tracking-wide">Destacado</span>
+            <h3 class="text-xl font-bold text-gray-800 mt-1">Nuevas misiones de Excel disponibles</h3>
+            <p class="text-gray-600 text-sm mt-2">Ya se encuentran habilitados los desafíos de presupuesto. ¡Completa la misión antes de fin de mes para ganar la insignia "Maestro de Excel"!</p>
+            <p class="text-xs text-gray-400 mt-3">Publicado hace 2 horas</p>
+        </div>
+
+        <!-- Noticia 2 -->
+        <div class="bg-white p-5 rounded-lg shadow-lg">
+            <h3 class="text-xl font-bold text-gray-800 mt-1">Resultados de la primera liga de retos</h3>
+            <p class="text-gray-600 text-sm mt-2">Felicitamos a los cursos que participaron. El 7° A logró un 80% de entregas completadas en el primer desafío.</p>
+            <p class="text-xs text-gray-400 mt-3">Publicado hace 3 días</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const profileBtn = document.getElementById('profileBtn');
+    const profileMenu = document.getElementById('profileMenu');
+    profileBtn.addEventListener('click', function(e) { e.stopPropagation(); profileMenu.classList.toggle('hidden'); });
+    document.addEventListener('click', function(e) {
+        if (!profileMenu.contains(e.target) && !profileBtn.contains(e.target)) { profileMenu.classList.add('hidden'); }
+    });
+</script>
+</body>
+</html>

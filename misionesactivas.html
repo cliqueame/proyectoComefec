@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misiones Activas - Admin</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-[#262626] min-h-screen font-sans">
+
+<!-- NAVEGACIÓN -->
+<nav class="bg-[#471212] text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex items-center space-x-8">
+                <h1 class="text-xl font-bold tracking-wider">Liceo Pablo Neruda - Admin</h1>
+                <div class="hidden md:flex space-x-6 text-sm font-semibold">
+                    <a href="admin.html" class="text-white border-b-2 border-white pb-1">Gestión de Misiones</a>
+                    <a href="cursos.html" class="text-gray-300 hover:text-white transition">Cursos</a>
+                    <a href="metricas.html" class="text-gray-300 hover:text-white transition">Métricas Globales</a>
+                </div>
+            </div>
+            <div class="relative">
+                <button id="profileBtn" class="flex items-center space-x-2 text-sm font-semibold focus:outline-none">
+                    <span>admin@liceo.cl</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div id="profileMenu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-xl py-2 text-gray-700 z-50">
+                    <div class="px-4 py-2 border-b"><p class="text-sm font-bold">Equipo Memory Leak</p><p class="text-xs text-gray-500">admin@liceo.cl</p></div>
+                    <div class="border-t mt-1"><a href="index.html" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50 font-semibold">Cerrar Sesión</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- CONTENIDO -->
+<div class="max-w-7xl mx-auto p-6 mt-6">
+
+    <!-- Miga de pan / Botón de volver -->
+    <div class="flex items-center gap-4 mb-6">
+        <a href="admin.html" class="text-gray-400 hover:text-white transition text-sm flex items-center gap-1">
+            &larr; Volver al Panel
+        </a>
+        <h2 class="text-3xl font-bold text-white">Misiones Activas</h2>
+    </div>
+
+    <!-- Resumen de Misiones Activas -->
+    <div class="bg-[#333333] p-4 rounded-lg shadow-lg mb-6 flex items-center justify-between border-l-4 border-green-500">
+        <div>
+            <p class="text-white font-bold text-lg">2 Misiones en curso</p>
+            <p class="text-gray-400 text-sm">Estas misiones están abiertas para recibir entregas.</p>
+        </div>
+        <div class="text-right">
+            <p class="text-green-500 font-bold text-xl">140 Entregas</p>
+            <p class="text-gray-400 text-xs">recibidas hasta ahora</p>
+        </div>
+    </div>
+
+    <!-- Tabla de Misiones Activas -->
+    <div class="bg-white p-6 rounded-lg shadow-lg">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                <tr class="bg-gray-100 text-gray-700">
+                    <th class="p-4 border-b text-sm">Misión</th>
+                    <th class="p-4 border-b text-sm">Categoría</th>
+                    <th class="p-4 border-b text-sm text-center">Entregas</th>
+                    <th class="p-4 border-b text-sm text-center">Estado</th>
+                </tr>
+                </thead>
+                <tbody>
+                <!-- Misión Activa 1 -->
+                <tr class="hover:bg-gray-50 transition border-b">
+                    <td class="p-4">
+                        <p class="font-bold text-gray-800 text-lg">Línea de Tiempo Histórica</p>
+                        <p class="text-xs text-gray-500">Publicada el 01 de Noviembre</p>
+                    </td>
+                    <td class="p-4">
+                        <span class="bg-blue-100 text-blue-700 font-bold px-2 py-1 rounded text-xs">Word</span>
+                    </td>
+                    <td class="p-4 text-center">
+                        <span class="font-bold text-green-600 text-lg">80</span> <span class="text-gray-500 text-sm">/ 105</span>
+                    </td>
+                    <td class="p-4 text-center">
+                        <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold">Activa</span>
+                    </td>
+                </tr>
+                <!-- Misión Activa 2 -->
+                <tr class="hover:bg-gray-50 transition">
+                    <td class="p-4">
+                        <p class="font-bold text-gray-800 text-lg">Presupuesto Familiar</p>
+                        <p class="text-xs text-gray-500">Publicada el 05 de Noviembre</p>
+                    </td>
+                    <td class="p-4">
+                        <span class="bg-green-100 text-green-700 font-bold px-2 py-1 rounded text-xs">Excel</span>
+                    </td>
+                    <td class="p-4 text-center">
+                        <span class="font-bold text-green-600 text-lg">60</span> <span class="text-gray-500 text-sm">/ 105</span>
+                    </td>
+                    <td class="p-4 text-center">
+                        <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold">Activa</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    const profileBtn = document.getElementById('profileBtn');
+    const profileMenu = document.getElementById('profileMenu');
+    profileBtn.addEventListener('click', function(e) { e.stopPropagation(); profileMenu.classList.toggle('hidden'); });
+    document.addEventListener('click', function(e) {
+        if (!profileMenu.contains(e.target) && !profileBtn.contains(e.target)) { profileMenu.classList.add('hidden'); }
+    });
+</script>
+</body>
+</html>

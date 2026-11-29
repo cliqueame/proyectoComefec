@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Insignias - Estudiante</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-[#262626] min-h-screen font-sans">
+
+<!-- NAVEGACIÓN -->
+<nav class="bg-[#471212] text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex items-center space-x-8">
+                <h1 class="text-xl font-bold tracking-wider">Liceo Pablo Neruda</h1>
+                <div class="hidden md:flex space-x-6 text-sm font-semibold">
+                    <a href="estudiante.html" class="text-gray-300 hover:text-white transition">Inicio</a>
+                    <a href="insignias.html" class="text-white border-b-2 border-white pb-1">Mis Insignias</a>
+                    <a href="misiones.html" class="text-gray-300 hover:text-white transition">Misiones</a>
+                    <a href="noticias.html" class="text-gray-300 hover:text-white transition">Noticias</a>
+                    <a href="foro.html" class="text-gray-300 hover:text-white transition">Foro</a>
+                </div>
+            </div>
+            <div class="relative">
+                <button id="profileBtn" class="flex items-center space-x-2 text-sm font-semibold focus:outline-none">
+                    <span>estudiante@liceo.cl</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div id="profileMenu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-xl py-2 text-gray-700 z-50">
+                    <div class="px-4 py-2 border-b"><p class="text-sm font-bold">Ana Pérez</p><p class="text-xs text-gray-500">estudiante@liceo.cl</p></div>
+                    <div class="border-t mt-1"><a href="index.html" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50 font-semibold">Cerrar Sesión</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- CONTENIDO -->
+<div class="max-w-6xl mx-auto p-6 mt-6">
+    <div class="flex justify-between items-center mb-2 border-b border-gray-700 pb-2">
+        <h2 class="text-2xl font-bold text-white">Vitrina de Insignias</h2>
+        <span class="text-yellow-500 font-bold text-lg">Puntos Totales: 110 XP</span>
+    </div>
+    <p class="text-gray-400 mb-8">Completa misiones para desbloquear nuevos niveles. (Tier 1 = 10 pts | Tier 2 = 20 pts | Tier 3 = 30 pts | Tier 4 = 40 pts).</p>
+
+    <!-- FAKE NEWS (2 misiones completadas -> 1 T1 + 1 T2) -->
+    <h3 class="text-xl font-bold text-yellow-500 mb-4 flex items-center gap-2 mt-8">Detectives de la Información (Fake News)</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+        <div class="bg-[#333333] border border-yellow-500 p-4 rounded-lg flex flex-col items-center text-center shadow-xl">
+            <div class="bg-yellow-500 text-white p-2 rounded-full mb-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg></div>
+            <h4 class="text-white text-md font-bold">Cazador(a) de Fake News</h4>
+            <p class="text-gray-400 text-xs mt-1 h-8">Completa 1 misión de fake news.</p>
+            <span class="mt-2 bg-yellow-500 text-black text-xs font-bold px-2 py-1 rounded-full">Obtenida (+10 XP)</span>
+        </div>
+        <div class="bg-[#333333] border border-yellow-500 p-4 rounded-lg flex flex-col items-center text-center shadow-xl">
+            <div class="bg-yellow-500 text-white p-2 rounded-full mb-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg></div>
+            <h4 class="text-white text-md font-bold">Desmentidor(a)</h4>
+            <p class="text-gray-400 text-xs mt-1 h-8">Completa 2 misiones de fake news.</p>
+            <span class="mt-2 bg-yellow-500 text-black text-xs font-bold px-2 py-1 rounded-full">Obtenida (+20 XP)</span>
+        </div>
+        <div class="bg-[#333333] border border-gray-600 p-4 rounded-lg flex flex-col items-center text-center shadow-xl opacity-60">
+            <div class="bg-gray-600 text-gray-400 p-2 rounded-full mb-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg></div>
+            <h4 class="text-gray-300 text-md font-bold">Experto(a) Antifake</h4>
+            <p class="text-gray-400 text-xs mt-1 h-8">Completa 3 misiones.</p>
+            <span class="mt-2 bg-gray-700 text-gray-400 text-xs font-bold px-2 py-1 rounded-full">En progreso (+30 XP)</span>
+        </div>
+        <div class="bg-[#333333] border border-gray-600 p-4 rounded-lg flex flex-col items-center text-center shadow-xl opacity-60">
+            <div class="bg-gray-600 text-gray-400 p-2 rounded-full mb-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg></div>
+            <h4 class="text-gray-300 text-md font-bold">Leyenda Antifake</h4>
+            <p class="text-gray-400 text-xs mt-1 h-8">Completa 4 misiones.</p>
+            <span class="mt-2 bg-gray-700 text-gray-400 text-xs font-bold px-2 py-1 rounded-full">Bloqueada (+40 XP)</span>
+        </div>
+    </div>
+
+    <!-- INFOGRAFÍAS (2 misiones completadas -> 1 T1 + 1 T2) -->
+    <h3 class="text-xl font-bold text-blue-400 mb-4 flex items-center gap-2 mt-8">Diseño Visual (Infografías)</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+        <div class="bg-[#333333] border border-blue-400 p-4 rounded-lg flex flex-col items-center text-center shadow-xl">
+            <div class="bg-blue-400 text-white p-2 rounded-full mb-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg></div>
+            <h4 class="text-white text-md font-bold">Creador(a) de Infografías</h4>
+            <p class="text-gray-400 text-xs mt-1 h-8">Completa 1 misión de infografía.</p>
+            <span class="mt-2 bg-blue-400 text-black text-xs font-bold px-2 py-1 rounded-full">Obtenida (+10 XP)</span>
+        </div>
+        <div class="bg-[#333333] border border-blue-400 p-4 rounded-lg flex flex-col items-center text-center shadow-xl">
+            <div class="bg-blue-400 text-white p-2 rounded-full mb-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg></div>
+            <h4 class="text-white text-md font-bold">Maestro(a) de Infografías</h4>
+            <p class="text-gray-400 text-xs mt-1 h-8">Completa 2 misiones de infografía.</p>
+            <span class="mt-2 bg-blue-400 text-black text-xs font-bold px-2 py-1 rounded-full">Obtenida (+20 XP)</span>
+        </div>
+        <div class="bg-[#333333] border border-gray-600 p-4 rounded-lg flex flex-col items-center text-center shadow-xl opacity-60">
+            <div class="bg-gray-600 text-gray-400 p-2 rounded-full mb-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg></div>
+            <h4 class="text-gray-300 text-md font-bold">Artista Visual</h4>
+            <p class="text-gray-400 text-xs mt-1 h-8">Completa 3 misiones.</p>
+            <span class="mt-2 bg-gray-700 text-gray-400 text-xs font-bold px-2 py-1 rounded-full">En progreso (+30 XP)</span>
+        </div>
+        <div class="bg-[#333333] border border-gray-600 p-4 rounded-lg flex flex-col items-center text-center shadow-xl opacity-60">
+            <div class="bg-gray-600 text-gray-400 p-2 rounded-full mb-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg></div>
+            <h4 class="text-gray-300 text-md font-bold">Leyenda del Diseño</h4>
+            <p class="text-gray-400 text-xs mt-1 h-8">Completa 4 misiones.</p>
+            <span class="mt-2 bg-gray-700 text-gray-400 text-xs font-bold px-2 py-1 rounded-full">Bloqueada (+40 XP)</span>
+        </div>
+    </div>
+
+    <!-- POWERPOINT (2 misiones completadas -> 1 T1 + 1 T2) -->
+    <h3 class="text-xl font-bold text-orange-500 mb-4 flex items-center gap-2 mt-8">Expresión (PowerPoint)</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+        <div class="bg-[#333333] border border-orange-500 p-4 rounded-lg flex flex-col items-center text-center shadow-xl">
+            <div class="bg-orange-500 text-white p-2 rounded-full mb-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg></div>
+            <h4 class="text-white text-md font-bold">Presentador(a) Novato</h4>
+            <p class="text-gray-400 text-xs mt-1 h-8">Completa 1 presentación.</p>
+            <span class="mt-2 bg-orange-500 text-black text-xs font-bold px-2 py-1 rounded-full">Obtenida (+10 XP)</span>
+        </div>
+        <div class="bg-[#333333] border border-orange-500 p-4 rounded-lg flex flex-col items-center text-center shadow-xl">
+            <div class="bg-orange-500 text-white p-2 rounded-full mb-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg></div>
+            <h4 class="text-white text-md font-bold">Maestro(a) de PowerPoint</h4>
+            <p class="text-gray-400 text-xs mt-1 h-8">Completa 2 presentaciones.</p>
+            <span class="mt-2 bg-orange-500 text-black text-xs font-bold px-2 py-1 rounded-full">Obtenida (+20 XP)</span>
+        </div>
+        <div class="bg-[#333333] border border-gray-600 p-4 rounded-lg flex flex-col items-center text-center shadow-xl opacity-60">
+            <div class="bg-gray-600 text-gray-400 p-2 rounded-full mb-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg></div>
+            <h4 class="text-gray-300 text-md font-bold">Orador(a) Experto</h4>
+            <p class="text-gray-400 text-xs mt-1 h-8">Completa 3 presentaciones.</p>
+            <span class="mt-2 bg-gray-700 text-gray-400 text-xs font-bold px-2 py-1 rounded-full">En progreso (+30 XP)</span>
+        </div>
+        <div class="bg-[#333333] border border-gray-600 p-4 rounded-lg flex flex-col items-center text-center shadow-xl opacity-60">
+            <div class="bg-gray-600 text-gray-400 p-2 rounded-full mb-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg></div>
+            <h4 class="text-gray-300 text-md font-bold">Comunicador(a) Estelar</h4>
+            <p class="text-gray-400 text-xs mt-1 h-8">Completa 4 presentaciones.</p>
+            <span class="mt-2 bg-gray-700 text-gray-400 text-xs font-bold px-2 py-1 rounded-full">Bloqueada (+40 XP)</span>
+        </div>
+    </div>
+
+    <!-- EXCEL (1 misión completada -> 1 T1) -->
+    <h3 class="text-xl font-bold text-green-500 mb-4 flex items-center gap-2 mt-8">Análisis de Datos (Excel)</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+        <div class="bg-[#333333] border border-green-500 p-4 rounded-lg flex flex-col items-center text-center shadow-xl">
+            <div class="bg-green-500 text-white p-2 rounded-full mb-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg></div>
+            <h4 class="text-white text-md font-bold">Aprendiz de Excel</h4>
+            <p class="text-gray-400 text-xs mt-1 h-8">Completa 1 planilla de cálculo.</p>
+            <span class="mt-2 bg-green-500 text-black text-xs font-bold px-2 py-1 rounded-full">Obtenida (+10 XP)</span>
+        </div>
+        <div class="bg-[#333333] border border-gray-600 p-4 rounded-lg flex flex-col items-center text-center shadow-xl opacity-60">
+            <div class="bg-gray-600 text-gray-400 p-2 rounded-full mb-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg></div>
+            <h4 class="text-gray-300 text-md font-bold">Maestro(a) de Excel</h4>
+            <p class="text-gray-400 text-xs mt-1 h-8">Completa 2 planillas de cálculo.</p>
+            <span class="mt-2 bg-gray-700 text-gray-400 text-xs font-bold px-2 py-1 rounded-full">En progreso (+20 XP)</span>
+        </div>
+        <div class="bg-[#333333] border border-gray-600 p-4 rounded-lg flex flex-col items-center text-center shadow-xl opacity-60">
+            <div class="bg-gray-600 text-gray-400 p-2 rounded-full mb-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg></div>
+            <h4 class="text-gray-300 text-md font-bold">Gurú de Datos</h4>
+            <p class="text-gray-400 text-xs mt-1 h-8">Completa 3 planillas.</p>
+            <span class="mt-2 bg-gray-700 text-gray-400 text-xs font-bold px-2 py-1 rounded-full">Bloqueada (+30 XP)</span>
+        </div>
+        <div class="bg-[#333333] border border-gray-600 p-4 rounded-lg flex flex-col items-center text-center shadow-xl opacity-60">
+            <div class="bg-gray-600 text-gray-400 p-2 rounded-full mb-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg></div>
+            <h4 class="text-gray-300 text-md font-bold">Leyenda del Análisis</h4>
+            <p class="text-gray-400 text-xs mt-1 h-8">Completa 4 planillas.</p>
+            <span class="mt-2 bg-gray-700 text-gray-400 text-xs font-bold px-2 py-1 rounded-full">Bloqueada (+40 XP)</span>
+        </div>
+    </div>
+
+    <!-- WORD (1 misión completada -> 1 T1) -->
+    <h3 class="text-xl font-bold text-blue-500 mb-4 flex items-center gap-2 mt-8">Redacción y Documentación (Word)</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+        <div class="bg-[#333333] border border-blue-500 p-4 rounded-lg flex flex-col items-center text-center shadow-xl">
+            <div class="bg-blue-500 text-white p-2 rounded-full mb-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg></div>
+            <h4 class="text-white text-md font-bold">Escritor(a) Digital</h4>
+            <p class="text-gray-400 text-xs mt-1 h-8">Completa 1 informe en Word.</p>
+            <span class="mt-2 bg-blue-500 text-black text-xs font-bold px-2 py-1 rounded-full">Obtenida (+10 XP)</span>
+        </div>
+        <div class="bg-[#333333] border border-gray-600 p-4 rounded-lg flex flex-col items-center text-center shadow-xl opacity-60">
+            <div class="bg-gray-600 text-gray-400 p-2 rounded-full mb-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg></div>
+            <h4 class="text-gray-300 text-md font-bold">Maestro(a) de Word</h4>
+            <p class="text-gray-400 text-xs mt-1 h-8">Completa 2 informes.</p>
+            <span class="mt-2 bg-gray-700 text-gray-400 text-xs font-bold px-2 py-1 rounded-full">En progreso (+20 XP)</span>
+        </div>
+        <div class="bg-[#333333] border border-gray-600 p-4 rounded-lg flex flex-col items-center text-center shadow-xl opacity-60">
+            <div class="bg-gray-600 text-gray-400 p-2 rounded-full mb-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg></div>
+            <h4 class="text-gray-300 text-md font-bold">Redactor(a) Experto</h4>
+            <p class="text-gray-400 text-xs mt-1 h-8">Completa 3 informes.</p>
+            <span class="mt-2 bg-gray-700 text-gray-400 text-xs font-bold px-2 py-1 rounded-full">Bloqueada (+30 XP)</span>
+        </div>
+        <div class="bg-[#333333] border border-gray-600 p-4 rounded-lg flex flex-col items-center text-center shadow-xl opacity-60">
+            <div class="bg-gray-600 text-gray-400 p-2 rounded-full mb-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg></div>
+            <h4 class="text-gray-300 text-md font-bold">Pluma Maestra</h4>
+            <p class="text-gray-400 text-xs mt-1 h-8">Completa 4 informes.</p>
+            <span class="mt-2 bg-gray-700 text-gray-400 text-xs font-bold px-2 py-1 rounded-full">Bloqueada (+40 XP)</span>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const profileBtn = document.getElementById('profileBtn');
+    const profileMenu = document.getElementById('profileMenu');
+    profileBtn.addEventListener('click', function(e) { e.stopPropagation(); profileMenu.classList.toggle('hidden'); });
+    document.addEventListener('click', function(e) {
+        if (!profileMenu.contains(e.target) && !profileBtn.contains(e.target)) { profileMenu.classList.add('hidden'); }
+    });
+</script>
+</body>
+</html>

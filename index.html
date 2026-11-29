@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Plataforma de Retos</title>
+  <!-- Aquí cargamos Tailwind desde internet -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<!-- Usamos bg-[#262626] para el fondo oscuro elegante -->
+<body class="bg-[#262626] flex items-center justify-center h-screen">
+
+<!-- Contenedor del Login -->
+<div class="bg-white p-8 rounded-lg shadow-2xl w-96 border-t-8 border-[#471212]">
+  <!-- Usamos text-[#471212] para el título -->
+  <h2 class="text-2xl font-bold text-center text-[#471212] mb-2">Liceo Pablo Neruda</h2>
+  <p class="text-center text-gray-500 mb-6">Ingresa a la Plataforma de Retos</p>
+
+  <form id="loginForm">
+    <!-- Campo de Correo -->
+    <div class="mb-4">
+      <label class="block text-gray-700 text-sm font-bold mb-2" for="email">Correo Electrónico</label>
+      <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-[#471212]" id="email" type="email" placeholder="admin@liceo.cl" required>
+    </div>
+
+    <!-- Campo de Contraseña -->
+    <div class="mb-6">
+      <label class="block text-gray-700 text-sm font-bold mb-2" for="password">Contraseña</label>
+      <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 mb-3 leading-tight focus:outline-none focus:ring-2 focus:ring-[#471212]" id="password" type="password" placeholder="********" required>
+    </div>
+
+    <!-- Botón de Ingresar -->
+    <button class="w-full bg-[#471212] hover:bg-[#5c1717] text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline transition duration-300" type="submit">
+      Iniciar Sesión
+    </button>
+  </form>
+
+  <div id="errorMessage" class="text-red-500 text-sm text-center mt-4 hidden">
+    Correo o contraseña incorrectos
+  </div>
+</div>
+
+<!-- Script para simular el login -->
+<script>
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const errorDiv = document.getElementById('errorMessage');
+
+    // SIMULACIÓN DE LOGIN
+    if (email === 'admin@liceo.cl' && password === '1234') {
+      window.location.href = 'admin.html';
+    } else if (email === 'estudiante@liceo.cl' && password === '1234') {
+      window.location.href = 'estudiante.html';
+    } else {
+      errorDiv.classList.remove('hidden');
+    }
+  });
+</script>
+</body>
+</html>

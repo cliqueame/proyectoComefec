@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7° Básico C - Detalle de Curso</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-[#262626] min-h-screen font-sans">
+
+<nav class="bg-[#471212] text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex items-center space-x-8">
+                <h1 class="text-xl font-bold tracking-wider">Liceo Pablo Neruda - Admin</h1>
+                <div class="hidden md:flex space-x-6 text-sm font-semibold">
+                    <a href="admin.html" class="text-gray-300 hover:text-white transition">Gestión de Misiones</a>
+                    <a href="cursos.html" class="text-white border-b-2 border-white pb-1">Cursos</a>
+                    <a href="metricas.html" class="text-gray-300 hover:text-white transition">Métricas Globales</a>
+                </div>
+            </div>
+            <div class="relative">
+                <button id="profileBtn" class="flex items-center space-x-2 text-sm font-semibold focus:outline-none">
+                    <span>admin@liceo.cl</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div id="profileMenu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-xl py-2 text-gray-700 z-50">
+                    <div class="px-4 py-2 border-b"><p class="text-sm font-bold">Equipo Memory Leak</p><p class="text-xs text-gray-500">admin@liceo.cl</p></div>
+                    <div class="border-t mt-1"><a href="index.html" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50 font-semibold">Cerrar Sesión</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="max-w-7xl mx-auto p-6 mt-6">
+
+    <div class="flex items-center gap-2 text-sm text-gray-400 mb-4">
+        <a href="admin.html" class="hover:text-white transition">Admin</a>
+        <span>/</span>
+        <a href="cursos.html" class="hover:text-white transition">Cursos</a>
+        <span>/</span>
+        <span class="text-white font-bold">7° Básico C</span>
+    </div>
+
+    <div class="flex justify-between items-end mb-6">
+        <div>
+            <h2 class="text-3xl font-bold text-white">7° Básico C</h2>
+            <p class="text-gray-400 mt-1">Supervisando el progreso de 35 estudiantes.</p>
+        </div>
+        <button class="bg-[#471212] text-white font-bold py-2 px-6 rounded hover:bg-[#5c1717] transition">
+            Exportar Informe
+        </button>
+    </div>
+
+    <!-- KPIs del Curso -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+        <div class="bg-[#333333] rounded-lg shadow-lg p-5 border-l-4 border-[#471212]">
+            <p class="text-gray-400 text-xs font-semibold uppercase tracking-wide">Estudiantes</p>
+            <p class="text-3xl font-bold text-white mt-1">35</p>
+        </div>
+        <div class="bg-[#333333] rounded-lg shadow-lg p-5 border-l-4 border-green-500">
+            <p class="text-gray-400 text-xs font-semibold uppercase tracking-wide">Entregas Realizadas</p>
+            <p class="text-3xl font-bold text-green-500 mt-1">81</p>
+            <p class="text-xs text-gray-500 mt-1">en el curso</p>
+        </div>
+        <div class="bg-[#333333] rounded-lg shadow-lg p-5 border-l-4 border-yellow-500">
+            <p class="text-gray-400 text-xs font-semibold uppercase tracking-wide">Insignias Otorgadas</p>
+            <p class="text-3xl font-bold text-yellow-500 mt-1">81</p>
+        </div>
+        <div class="bg-[#333333] rounded-lg shadow-lg p-5 border-l-4 border-blue-500">
+            <p class="text-gray-400 text-xs font-semibold uppercase tracking-wide">Puntaje Total Curso</p>
+            <p class="text-3xl font-bold text-blue-400 mt-1">820 <span class="text-lg text-gray-500">/ 17.500 XP</span></p>
+        </div>
+    </div>
+
+    <div class="bg-white p-6 rounded-lg shadow-lg">
+        <div class="flex justify-between items-center border-b pb-2 mb-4">
+            <h3 class="text-xl font-bold text-[#471212]">Progreso de Estudiantes</h3>
+            <input type="text" placeholder="Buscar estudiante..." class="border rounded px-3 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-[#471212]">
+        </div>
+        <div class="overflow-x-auto max-h-[600px] overflow-y-auto">
+            <table class="w-full text-left border-collapse">
+                <thead class="sticky top-0 bg-gray-100">
+                <tr class="text-gray-700">
+                    <th class="p-3 border-b text-sm">Estudiante</th>
+                    <th class="p-3 border-b text-sm text-center">Estado misiones<br><span class="text-xs font-normal">(Completadas / Pendientes / Sin entrega)</span></th>
+                    <th class="p-3 border-b text-sm text-center">Insignias</th>
+                    <th class="p-3 border-b text-sm text-center">Puntos (XP)</th>
+                </tr>
+                </thead>
+                <tbody>
+                <!-- 1. María Silva (6 misiones, 6 insignias, 70 pts) -->
+                <tr class="hover:bg-yellow-50 bg-yellow-50/50 transition">
+                    <td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-[#471212] text-white flex items-center justify-center text-xs font-bold">MS</div><div><p class="font-bold text-gray-800">María Silva</p><p class="text-xs text-gray-500">maria.s@liceo.cl</p></div></td>
+                    <td class="p-3 border-b text-center"><span class="font-bold text-green-600">6</span> / <span class="font-bold text-yellow-600">4</span> / <span class="font-bold text-red-600">0</span></td>
+                    <td class="p-3 border-b text-center font-bold text-yellow-600">6</td>
+                    <td class="p-3 border-b text-center font-bold text-[#471212]">70</td>
+                </tr>
+
+                <!-- 2 al 6: 5 completadas, 4 pendientes, 1 sin entrega (5 insignias, 50 pts) -->
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">PT</div><div><p class="font-bold text-gray-800">Pedro Tapia</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">5</span> / <span class="font-bold text-yellow-600">4</span> / <span class="font-bold text-red-600">1</span></td><td class="p-3 border-b text-center font-bold text-yellow-600">5</td><td class="p-3 border-b text-center font-bold text-[#471212]">50</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">VC</div><div><p class="font-bold text-gray-800">Valentina Castro</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">5</span> / <span class="font-bold text-yellow-600">4</span> / <span class="font-bold text-red-600">1</span></td><td class="p-3 border-b text-center font-bold text-yellow-600">5</td><td class="p-3 border-b text-center font-bold text-[#471212]">50</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">JR</div><div><p class="font-bold text-gray-800">Jorge Ramírez</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">5</span> / <span class="font-bold text-yellow-600">4</span> / <span class="font-bold text-red-600">1</span></td><td class="p-3 border-b text-center font-bold text-yellow-600">5</td><td class="p-3 border-b text-center font-bold text-[#471212]">50</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">CM</div><div><p class="font-bold text-gray-800">Carolina Mena</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">5</span> / <span class="font-bold text-yellow-600">4</span> / <span class="font-bold text-red-600">1</span></td><td class="p-3 border-b text-center font-bold text-yellow-600">5</td><td class="p-3 border-b text-center font-bold text-[#471212]">50</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">FL</div><div><p class="font-bold text-gray-800">Felipe López</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">5</span> / <span class="font-bold text-yellow-600">4</span> / <span class="font-bold text-red-600">1</span></td><td class="p-3 border-b text-center font-bold text-yellow-600">5</td><td class="p-3 border-b text-center font-bold text-[#471212]">50</td></tr>
+
+                <!-- 7 al 11: 4 completadas, 4 pendientes, 2 sin entrega (4 insignias, 40 pts) -->
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">VS</div><div><p class="font-bold text-gray-800">Valeria Soto</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">4</span> / <span class="font-bold text-yellow-600">4</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-yellow-600">4</td><td class="p-3 border-b text-center font-bold text-[#471212]">40</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">DN</div><div><p class="font-bold text-gray-800">Diego Núñez</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">4</span> / <span class="font-bold text-yellow-600">4</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-yellow-600">4</td><td class="p-3 border-b text-center font-bold text-[#471212]">40</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">AR</div><div><p class="font-bold text-gray-800">Antonia Ríos</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">4</span> / <span class="font-bold text-yellow-600">4</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-yellow-600">4</td><td class="p-3 border-b text-center font-bold text-[#471212]">40</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">JA</div><div><p class="font-bold text-gray-800">Javier Araya</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">4</span> / <span class="font-bold text-yellow-600">4</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-yellow-600">4</td><td class="p-3 border-b text-center font-bold text-[#471212]">40</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">MG</div><div><p class="font-bold text-gray-800">Monserrat Gómez</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">4</span> / <span class="font-bold text-yellow-600">4</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-yellow-600">4</td><td class="p-3 border-b text-center font-bold text-[#471212]">40</td></tr>
+
+                <!-- 12 al 16: 3 completadas, 5 pendientes, 2 sin entrega (3 insignias, 30 pts) -->
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">CP</div><div><p class="font-bold text-gray-800">Cristóbal Pinto</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">3</span> / <span class="font-bold text-yellow-600">5</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-yellow-600">3</td><td class="p-3 border-b text-center font-bold text-[#471212]">30</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">JF</div><div><p class="font-bold text-gray-800">Josefa Fuentes</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">3</span> / <span class="font-bold text-yellow-600">5</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-yellow-600">3</td><td class="p-3 border-b text-center font-bold text-[#471212]">30</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">BM</div><div><p class="font-bold text-gray-800">Benjamín Muñoz</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">3</span> / <span class="font-bold text-yellow-600">5</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-yellow-600">3</td><td class="p-3 border-b text-center font-bold text-[#471212]">30</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">IR</div><div><p class="font-bold text-gray-800">Isidora Rojas</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">3</span> / <span class="font-bold text-yellow-600">5</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-yellow-600">3</td><td class="p-3 border-b text-center font-bold text-[#471212]">30</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">SV</div><div><p class="font-bold text-gray-800">Sebastián Valdés</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">3</span> / <span class="font-bold text-yellow-600">5</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-yellow-600">3</td><td class="p-3 border-b text-center font-bold text-[#471212]">30</td></tr>
+
+                <!-- 17 al 21: 2 completadas, 6 pendientes, 2 sin entrega (2 insignias, 20 pts) -->
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">CM</div><div><p class="font-bold text-gray-800">Catalina Morales</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">2</span> / <span class="font-bold text-yellow-600">6</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-yellow-600">2</td><td class="p-3 border-b text-center font-bold text-[#471212]">20</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">FC</div><div><p class="font-bold text-gray-800">Felipe Cáceres</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">2</span> / <span class="font-bold text-yellow-600">6</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-yellow-600">2</td><td class="p-3 border-b text-center font-bold text-[#471212]">20</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">PT</div><div><p class="font-bold text-gray-800">Paula Torres</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">2</span> / <span class="font-bold text-yellow-600">6</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-yellow-600">2</td><td class="p-3 border-b text-center font-bold text-[#471212]">20</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">BM</div><div><p class="font-bold text-gray-800">Bruno Muñoz</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">2</span> / <span class="font-bold text-yellow-600">6</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-yellow-600">2</td><td class="p-3 border-b text-center font-bold text-[#471212]">20</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">AL</div><div><p class="font-bold text-gray-800">Amanda Lagos</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">2</span> / <span class="font-bold text-yellow-600">6</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-yellow-600">2</td><td class="p-3 border-b text-center font-bold text-[#471212]">20</td></tr>
+
+                <!-- 22 al 26: 1 completada, 7 pendientes, 2 sin entrega (1 insignia, 10 pts) -->
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">JD</div><div><p class="font-bold text-gray-800">Joaquín Díaz</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">1</span> / <span class="font-bold text-yellow-600">7</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-yellow-600">1</td><td class="p-3 border-b text-center font-bold text-[#471212]">10</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">VR</div><div><p class="font-bold text-gray-800">Valentina Ruiz</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">1</span> / <span class="font-bold text-yellow-600">7</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-yellow-600">1</td><td class="p-3 border-b text-center font-bold text-[#471212]">10</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">MS</div><div><p class="font-bold text-gray-800">Matías Silva</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">1</span> / <span class="font-bold text-yellow-600">7</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-yellow-600">1</td><td class="p-3 border-b text-center font-bold text-[#471212]">10</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">SV</div><div><p class="font-bold text-gray-800">Sofía Vargas</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">1</span> / <span class="font-bold text-yellow-600">7</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-yellow-600">1</td><td class="p-3 border-b text-center font-bold text-[#471212]">10</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">JH</div><div><p class="font-bold text-gray-800">Javier Herrera</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">1</span> / <span class="font-bold text-yellow-600">7</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-yellow-600">1</td><td class="p-3 border-b text-center font-bold text-[#471212]">10</td></tr>
+
+                <!-- 27 al 35: 0 completadas, 8 pendientes, 2 sin entrega (0 insignias, 0 pts) -->
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">AS</div><div><p class="font-bold text-gray-800">Antonia Sepúlveda</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">0</span> / <span class="font-bold text-yellow-600">8</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-gray-400">0</td><td class="p-3 border-b text-center font-bold text-gray-400">0</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">RC</div><div><p class="font-bold text-gray-800">Rodrigo Cáceres</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">0</span> / <span class="font-bold text-yellow-600">8</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-gray-400">0</td><td class="p-3 border-b text-center font-bold text-gray-400">0</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">CG</div><div><p class="font-bold text-gray-800">Camila Guzmán</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">0</span> / <span class="font-bold text-yellow-600">8</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-gray-400">0</td><td class="p-3 border-b text-center font-bold text-gray-400">0</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">FV</div><div><p class="font-bold text-gray-800">Fernando Vega</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">0</span> / <span class="font-bold text-yellow-600">8</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-gray-400">0</td><td class="p-3 border-b text-center font-bold text-gray-400">0</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">BM</div><div><p class="font-bold text-gray-800">Bárbara Muñoz</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">0</span> / <span class="font-bold text-yellow-600">8</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-gray-400">0</td><td class="p-3 border-b text-center font-bold text-gray-400">0</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">DP</div><div><p class="font-bold text-gray-800">Diego Paredes</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">0</span> / <span class="font-bold text-yellow-600">8</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-gray-400">0</td><td class="p-3 border-b text-center font-bold text-gray-400">0</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">IS</div><div><p class="font-bold text-gray-800">Isabel Soto</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">0</span> / <span class="font-bold text-yellow-600">8</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-gray-400">0</td><td class="p-3 border-b text-center font-bold text-gray-400">0</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">GN</div><div><p class="font-bold text-gray-800">Gabriel Núñez</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">0</span> / <span class="font-bold text-yellow-600">8</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-gray-400">0</td><td class="p-3 border-b text-center font-bold text-gray-400">0</td></tr>
+                <tr class="hover:bg-gray-50 transition"><td class="p-3 border-b flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold">TR</div><div><p class="font-bold text-gray-800">Trinidad Rojas</p></div></td><td class="p-3 border-b text-center"><span class="font-bold text-green-600">0</span> / <span class="font-bold text-yellow-600">8</span> / <span class="font-bold text-red-600">2</span></td><td class="p-3 border-b text-center font-bold text-gray-400">0</td><td class="p-3 border-b text-center font-bold text-gray-400">0</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    const profileBtn = document.getElementById('profileBtn');
+    const profileMenu = document.getElementById('profileMenu');
+    profileBtn.addEventListener('click', function(e) { e.stopPropagation(); profileMenu.classList.toggle('hidden'); });
+    document.addEventListener('click', function(e) {
+        if (!profileMenu.contains(e.target) && !profileBtn.contains(e.target)) { profileMenu.classList.add('hidden'); }
+    });
+</script>
+</body>
+</html>

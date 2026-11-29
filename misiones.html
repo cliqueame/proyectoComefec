@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misiones - Resumen General</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-[#262626] min-h-screen font-sans">
+
+<!-- NAVEGACIÓN -->
+<nav class="bg-[#471212] text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex items-center space-x-8">
+                <h1 class="text-xl font-bold tracking-wider">Liceo Pablo Neruda</h1>
+                <div class="hidden md:flex space-x-6 text-sm font-semibold">
+                    <a href="estudiante.html" class="text-gray-300 hover:text-white transition">Inicio</a>
+                    <a href="insignias.html" class="text-gray-300 hover:text-white transition">Mis Insignias</a>
+                    <a href="misiones.html" class="text-white border-b-2 border-white pb-1">Misiones</a>
+                    <a href="noticias.html" class="text-gray-300 hover:text-white transition">Noticias</a>
+                    <a href="foro.html" class="text-gray-300 hover:text-white transition">Foro</a>
+                </div>
+            </div>
+            <div class="relative">
+                <button id="profileBtn" class="flex items-center space-x-2 text-sm font-semibold focus:outline-none">
+                    <span>estudiante@liceo.cl</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div id="profileMenu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-xl py-2 text-gray-700 z-50">
+                    <div class="px-4 py-2 border-b"><p class="text-sm font-bold">Ana Pérez</p><p class="text-xs text-gray-500">estudiante@liceo.cl</p></div>
+                    <div class="border-t mt-1"><a href="index.html" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50 font-semibold">Cerrar Sesión</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- CONTENIDO -->
+<div class="max-w-4xl mx-auto p-6 mt-12">
+    <h2 class="text-3xl font-bold text-white mb-2 text-center">Panel de Misiones</h2>
+    <p class="text-gray-400 text-center mb-10">Selecciona una categoría para ver el detalle de tus desafíos.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- Tarjeta a Pendientes -->
+        <a href="misionespendientes.html" class="block bg-white rounded-xl shadow-2xl p-8 border-t-8 border-[#471212] hover:-translate-y-2 transition transform text-center group">
+            <div class="bg-red-100 text-[#471212] w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">Misiones Pendientes</h3>
+            <p class="text-gray-500 mb-4">Tienes 2 misiones por completar en Excel y Word.</p>
+            <span class="inline-block bg-[#471212] text-white font-bold px-6 py-2 rounded-full">Ver Pendientes &rarr;</span>
+        </a>
+
+        <!-- Tarjeta a Completadas -->
+        <a href="misionescompletadas.html" class="block bg-white rounded-xl shadow-2xl p-8 border-t-8 border-green-500 hover:-translate-y-2 transition transform text-center group">
+            <div class="bg-green-100 text-green-600 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">Misiones Completadas</h3>
+            <p class="text-gray-500 mb-4">Has completado 8 misiones exitosamente. ¡Sigue así!</p>
+            <span class="inline-block bg-green-500 text-white font-bold px-6 py-2 rounded-full">Ver Completadas &rarr;</span>
+        </a>
+
+    </div>
+</div>
+
+<script>
+    const profileBtn = document.getElementById('profileBtn');
+    const profileMenu = document.getElementById('profileMenu');
+    profileBtn.addEventListener('click', function(e) { e.stopPropagation(); profileMenu.classList.toggle('hidden'); });
+    document.addEventListener('click', function(e) {
+        if (!profileMenu.contains(e.target) && !profileBtn.contains(e.target)) { profileMenu.classList.add('hidden'); }
+    });
+</script>
+</body>
+</html>
